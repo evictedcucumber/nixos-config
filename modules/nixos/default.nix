@@ -5,6 +5,7 @@
   ...
 }: {
   imports = [
+    ./dns.nix
     ./hardening.nix
     ./locale.nix
     ./nix.nix

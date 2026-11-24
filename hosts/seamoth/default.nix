@@ -55,20 +55,6 @@
     fwupd.enable = true;
     fstrim.enable = true;
     printing.enable = true;
-    # Strict DNS-over-TLS to Cloudflare; ~. sends every query there instead of to DHCP's servers.
-    resolved = {
-      enable = true;
-      settings.Resolve = {
-        DNS = [
-          "1.1.1.1#cloudflare-dns.com"
-          "1.0.0.1#cloudflare-dns.com"
-          "2606:4700:4700::1111#cloudflare-dns.com"
-          "2606:4700:4700::1001#cloudflare-dns.com"
-        ];
-        DNSOverTLS = true;
-        Domains = ["~."];
-      };
-    };
     usbguard = {
       enable = true;
       # Allow what's plugged in at boot so the internal keyboard and hubs aren't blocked;

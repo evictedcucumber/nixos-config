@@ -10,7 +10,11 @@
   # :: WSL {
   wsl = {
     enable = true;
-    wslConf.interop.appendWindowsPath = lib.mkDefault false;
+    wslConf = {
+      interop.appendWindowsPath = lib.mkDefault false;
+      # systemd-resolved owns resolv.conf for DNS-over-TLS.
+      network.generateResolvConf = false;
+    };
     defaultUser = "${username}";
     interop.register = true;
   };
