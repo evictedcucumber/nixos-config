@@ -2,16 +2,23 @@
   config,
   lib,
   osConfig,
+  pkgs,
   ...
 }: let
   mkSymlink = link: (import ../../../lib/mkSymlink.nix) link config;
+
+  yubikeyToggle = pkgs.writeShellApplication {
+    name = "yubikey_toggle";
+    runtimeInputs = [pkgs.jq];
+    text = builtins.readFile ../../../config/scripts/yubikey_toggle.sh;
+  };
 in {
   programs.fish = {
     enable = true;
     functions = lib.mkIf (osConfig.wsl.enable or false) {
       yubikey = {
         description = "Toggle the YubiKey between Windows and WSL";
-        body = "${config.home.homeDirectory}/repos/my-scripts-and-stuff/scripts/wsl/yubikey_toggle.sh $argv";
+        body = "${lib.getExe yubikeyToggle} $argv";
       };
     };
     loginShellInit = ''
