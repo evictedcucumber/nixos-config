@@ -72,7 +72,7 @@ nh os build         # build without switching
 nh clean all        # remove old generations and garbage-collect the store
 just switch [host]  # nh os switch for any host
 just build [host]   # nh os build for any host
-just clean          # nh clean all
+just clean          # nh clean all, keeping the last day
 ```
 
 ### Installing seamoth from scratch

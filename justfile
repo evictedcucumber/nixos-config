@@ -10,9 +10,9 @@ switch host=`hostname`:
 build host=`hostname`:
     nh os build . -H {{ host }}
 
-# Remove old generations and garbage-collect the store
+# Remove generations and gcroots, direnv ones included, older than a day; then garbage-collect
 clean:
-    nh clean all
+    nh clean all --keep-since 1d
 
 # Format the repo
 fmt:
