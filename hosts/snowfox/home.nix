@@ -1,5 +1,22 @@
-_: {
+{
+  lib,
+  pkgs,
+  ...
+}: let
+  yubikeyToggle = pkgs.writeShellApplication {
+    name = "yubikey_toggle";
+    runtimeInputs = [pkgs.jq];
+    text = builtins.readFile ../../config/scripts/yubikey_toggle.sh;
+  };
+in {
   imports = [../../modules/home/profiles/dev.nix];
+
+  # :: FISH {
+  programs.fish.functions.yubikey = {
+    description = "Toggle the YubiKey between Windows and WSL";
+    body = "${lib.getExe yubikeyToggle} $argv";
+  };
+  # :: }
 
   # :: ME {
   me = {
