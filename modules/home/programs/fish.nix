@@ -1,8 +1,19 @@
-{config, ...}: let
+{
+  config,
+  lib,
+  osConfig,
+  ...
+}: let
   mkSymlink = link: (import ../../../lib/mkSymlink.nix) link config;
 in {
   programs.fish = {
     enable = true;
+    functions = lib.mkIf (osConfig.wsl.enable or false) {
+      yubikey = {
+        description = "Toggle the YubiKey between Windows and WSL";
+        body = "${config.home.homeDirectory}/repos/my-scripts-and-stuff/scripts/wsl/yubikey_toggle.sh $argv";
+      };
+    };
     loginShellInit = ''
       if test "$TERM" != "tmux-256color"
         fastfetch
