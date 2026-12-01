@@ -11,6 +11,8 @@
 in {
   imports = [../../modules/home/profiles/dev.nix];
 
+  home.packages = [pkgs.claude-code];
+
   # :: FISH {
   programs.fish.functions.yubikey = {
     description = "Toggle the YubiKey between Windows and WSL";
