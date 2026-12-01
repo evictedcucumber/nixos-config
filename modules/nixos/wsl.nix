@@ -20,6 +20,13 @@
   };
   # :: }
 
+  # :: SERVICES {
+  services.fstrim = {
+    enable = true;
+    interval = "hourly";
+  };
+  # :: }
+
   # :: ENVIRONMENT {
   environment.systemPackages = with pkgs; [
     xclip
