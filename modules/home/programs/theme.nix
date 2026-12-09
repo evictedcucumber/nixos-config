@@ -1,4 +1,3 @@
-# GTK, Qt and cursor theming.
 {pkgs, ...}: let
   cursor = {
     name = "BreezeX-RosePine-Linux";

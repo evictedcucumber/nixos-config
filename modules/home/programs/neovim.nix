@@ -27,59 +27,29 @@
     # The config also needs rg and fd (cli profile) and tree-sitter, a C
     # compiler and rustfmt/rust-analyzer (dev profile).
     home.packages = with pkgs; [
-      # lua
       lua-language-server
       stylua
-      # /lua
-      # nix
       nixd
       alejandra
-      # /nix
-      # markdown
       marksman
       prettierd
-      # /markdown
-      # rust
       vscode-extensions.vadimcn.vscode-lldb
-      # /rust
-      # # makefile
       autotools-language-server
       mbake
-      # # /makefile
-      # toml
       taplo
-      # /toml
-      # hyprland
       hyprls
-      # /hyprland
-      # yaml
       yamlfix
       yaml-language-server
-      # /yaml
-      # powershell
       powershell
       powershell-editor-services
-      # /powershell
-      # python
       pyright
       ruff
-      # /python
-      # markdown rendering (render-markdown.nvim)
-      python3Packages.pylatexenc # latex2text, for latex-in-markdown rendering
-      # /markdown rendering
-      # file explorer (snacks.nvim)
-      trash-cli # system trash for explorer deletes
-      # /file explorer
-      # ansible
+      python3Packages.pylatexenc # latex2text, for render-markdown.nvim's LaTeX rendering
+      trash-cli # system trash for snacks.nvim explorer deletes
       ansible-lint
       ansible-language-server
-      # /ansible
-      # bash
       bash-language-server
-      # /bash
-      # latex
       texlab
-      # /latex
     ];
 
     home.sessionPath = [
