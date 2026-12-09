@@ -2,89 +2,45 @@
 
 My personal NixOS + Home Manager configuration, managed as a single flake across all my machines.
 
-## Layout
+## Features
 
-```
-flake.nix              Inputs and the flake-parts setup (formatter, dev shell, checks)
-hosts/
-  default.nix            Turns every directory here into a nixosConfiguration, plus an ISO (disko hosts) or .wsl builder (WSL hosts)
-  <host>/
-    default.nix            Per-host NixOS config, including its stateVersion
-    home.nix               Per-host Home Manager config: the profiles it imports plus its own settings
-    hardware.nix           Hardware config for bare-metal hosts, like nixos-generate-config's output
-    disko.nix              Declarative disk layout (partitions, LUKS, LVM, btrfs) for bare-metal hosts
-modules/
-  nixos/
-    default.nix            Settings shared by every host; imports nix.nix, locale.nix and security.nix
-    wsl.nix                Shared base for WSL hosts (imported by snowfox/tadpole)
-    installer.nix          Installer ISO that formats and installs a disko-managed host offline
-    desktop/               Graphical session for non-WSL hosts: Hyprland + greetd, audio, power profiles
-  home/
-    default.nix            Home Manager settings shared by every host
-    profiles/              cli.nix, dev.nix (builds on cli) and desktop.nix
-    programs/              One file per program that needs real configuration, plus theme.nix
-lib/
-  mkSystem.nix           Builds a nixosSystem from {system, hostname, username}
-  mkSymlink.nix          Out-of-store symlink helper for dotfiles kept under config/
-  mkPathCheck.nix        Activation check that a cloned repo is where its option says
-config/                  Raw dotfiles (Hyprland, yazi, fish theme, ...) symlinked into place
-scripts/
-  check.sh               Runs the same format/lint/eval checks as `nix flake check`
-justfile                Shortcuts for the commands below (`just` lists them)
-lefthook.yml            Git hook config (see Checks below)
-```
+- One flake for every host, with shared NixOS and Home Manager modules.
+- Home Manager profiles: `cli`, `dev` and `desktop`.
+- Dotfiles and the Neovim config are symlinked from their clones, so edits apply without a rebuild.
+- Installer ISO for the bare-metal host and `.wsl` images for the WSL hosts.
 
-## Profiles
+| Host      | Type              | Notes                                                   |
+| --------- | ----------------- | ------------------------------------------------------- |
+| `seamoth` | Bare-metal laptop | LUKS + btrfs/snapper, Hyprland, gaming (Steam), libvirt |
+| `snowfox` | WSL               | Personal WSL machine                                    |
+| `tadpole` | WSL               | Work WSL machine, Visual Studio SSH host entry          |
 
-Home Manager config is grouped into three profiles under `modules/home/profiles/`:
+## Setup
 
-- `cli.nix`: shell, prompt and everyday command-line tools.
-- `dev.nix`: Neovim, compilers and language toolchains. It imports `cli.nix`.
-- `desktop.nix`: the Hyprland session, theming and graphical apps.
-
-A profile lists plain packages itself and imports a file from `modules/home/programs/` for anything
-that needs real configuration. Each `hosts/<host>/home.nix` imports the profiles it wants and adds
-its own settings on top. Two options cover what differs per host: `me.git.signingKey` and
-`me.ssh.extraConfig`.
-
-Dotfiles under `config/` and the Neovim config are symlinked from their clones instead of being
-copied into the Nix store, so edits apply without a rebuild. `me.flakePath` (default
-`~/repos/nixos-config`) and `me.neovimConfigPath` (default `~/repos/neovim-config`) say where those
-clones are. If either is missing, Home Manager activation fails with a message naming the option,
-after everything else has been set up.
-
-To add a host, create `hosts/<name>/default.nix` and `hosts/<name>/home.nix`; it is picked up
-automatically.
-
-## Hosts
-
-| Host      | Type              | Notes                                                        |
-| --------- | ----------------- | ------------------------------------------------------------- |
-| `seamoth` | Bare-metal desktop | LUKS + btrfs/snapper, Hyprland, gaming (Steam), libvirt        |
-| `snowfox` | WSL                | Personal WSL machine                                         |
-| `tadpole` | WSL                | Work WSL machine (adds VS SSH config)                         |
+Clone this repo to `~/repos/nixos-config` and the Neovim config to `~/repos/neovim-config`, or set
+`me.flakePath` and `me.neovimConfigPath` to where they live. Home Manager activation fails naming
+the option if a clone is missing.
 
 ## Usage
 
 ```bash
-nh os switch        # build and switch this host
-nh os build         # build without switching
-nh clean all        # remove old generations and garbage-collect the store
-just switch [host]  # nh os switch for any host
-just build [host]   # nh os build for any host
-just clean          # nh clean all, keeping the last day
+just switch [host]  # rebuild and switch (default: this host)
+just build [host]   # build without switching
 ```
+
+Run `just --list` for all recipes.
+
+To add a host, create `hosts/<name>/default.nix` and `hosts/<name>/home.nix`; it is picked up
+automatically. Per-host settings are `me.git.signingKey` and `me.ssh.extraConfig`.
 
 ### Installing seamoth from scratch
 
 ```bash
-just generate seamoth   # writes seamoth.iso, with seamoth's full system baked in, to the current directory
+just generate seamoth   # writes seamoth.iso to the current directory
 ```
 
-Write the ISO to a USB stick, boot the laptop from it, and run `sudo install-seamoth`. It asks you to
-confirm before wiping `/dev/nvme0n1`, prompts for the LUKS passphrase, installs seamoth without
-needing the network, and finally asks for a password for `ethan`. After that, `nh os switch`
-rebuilds as usual: disko only formats when the install script runs it.
+Write the ISO to a USB stick, boot the laptop from it, run `sudo install-seamoth` and follow the
+prompts.
 
 ### Installing a WSL host
 
@@ -99,28 +55,18 @@ wsl --unregister snowfox   # only when replacing an existing install; this delet
 wsl --install --from-file snowfox.wsl --name snowfox
 ```
 
-The image already holds fresh HTTPS clones of this repo and the Neovim config at `me.flakePath` and
-`me.neovimConfigPath`, so switch their `origin` to SSH if you push from there.
+The image holds HTTPS clones of this repo and the Neovim config, so switch their `origin` to SSH if
+you push from there.
 
 ### Checks
 
-This flake wires up [`treefmt-nix`](https://github.com/numtide/treefmt-nix) with `alejandra`
-(formatting), `statix` and `deadnix` (linting):
-
 ```bash
-nix fmt          # format the repo
-nix flake check  # format-check + lint, plus evaluate every host's config
-
-./scripts/check.sh          # same as `nix flake check`, with a friendlier banner
-./scripts/check.sh --fix    # nix fmt, then check
+just fmt     # format the repo
+just check   # format check, lint, and evaluate every host
 ```
 
-Git hooks are managed with [lefthook](https://lefthook.dev) (installed by the dev profile and the
-dev shell). Entering the dev shell wires them up; outside it, run `lefthook install` once per clone:
-
-- `pre-commit` runs `nix fmt` on staged `.nix` files and re-stages anything it reformats.
-- `pre-push` runs the full `nix flake check` (format check + statix + deadnix + evaluate every
-  host).
+Git hooks use [lefthook](https://lefthook.dev). Entering the dev shell installs them; outside it,
+run `lefthook install` once per clone.
 
 ## License
 
