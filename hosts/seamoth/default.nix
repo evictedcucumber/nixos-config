@@ -60,6 +60,7 @@
       # Allow what's plugged in at boot so the internal keyboard and hubs aren't blocked;
       # devices inserted later must match a rule.
       presentDevicePolicy = "allow";
+      # 1050:0407 is the YubiKey.
       rules = ''
         allow id 1050:0407
       '';
