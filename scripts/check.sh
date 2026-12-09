@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# check.sh — run the same formatting/lint/eval checks as `nix flake check`
 # Usage: ./scripts/check.sh [--fix]
 #   --fix   run `nix fmt` first to apply formatting/lint fixes, then check
+# Env: FLAKE_PATH   flake to check (default: current directory)
 
 set -euo pipefail
 
