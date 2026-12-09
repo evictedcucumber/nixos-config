@@ -4,9 +4,6 @@
 #
 # Manually toggle a YubiKey between Windows and WSL using usbipd-win.
 #
-# With no arguments: if the key is attached to WSL it is detached (handed back
-# to Windows), otherwise it is attached to WSL.
-#
 # Usage:
 #   yubikey_toggle.sh [--wsl | attach | --windows | detach | --status | -h]
 #
@@ -24,14 +21,9 @@
 #
 # Notes:
 #   - The key is exclusive: while it is in WSL, Windows cannot use it.
-#   - The brief freeze happens at toggle time (the driver swap) rather than on
-#     every insert.
-#   - The first attach needs `usbipd bind`, which requires Administrator; this
-#     script runs it via PowerShell with elevation, triggering one UAC prompt
-#     (one-time, the share persists).
-#   - The old AttachYubiKeyToWSL scheduled task must be removed (elevated
-#     PowerShell: register_yubikey_attach_task.ps1 -Remove) or it will keep
-#     auto-attaching the key on insert.
+#   - Toggling briefly freezes the system while the driver swaps.
+#   - The first attach shows one UAC prompt (`usbipd bind` needs Administrator);
+#     the share persists.
 #
 # Requirements: WSL2 with Windows interop, usbipd-win 4+ on Windows, jq,
 # wslpath. powershell.exe is used only for the elevated bind.
