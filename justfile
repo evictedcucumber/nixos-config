@@ -2,11 +2,11 @@
 default:
     @just --list
 
-# Rebuild and switch to a host's config
+# Rebuild and switch to a host's config (default: this host)
 switch host=`hostname`:
     nh os switch . -H {{ host }}
 
-# Build a host's config without switching
+# Build a host's config without switching (default: this host)
 build host=`hostname`:
     nh os build . -H {{ host }}
 
