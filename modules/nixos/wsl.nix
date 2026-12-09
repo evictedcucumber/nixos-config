@@ -33,8 +33,7 @@
     xsel
     wsl-open
     # `wslu` (which provided `wslview`) was removed from nixpkgs; this shim
-    # gives `vim.ui.open()` (and anything else looking for `wslview`) a
-    # binary under the name it actually checks for.
+    # restores `wslview` for `vim.ui.open()` and anything else that looks for it.
     (writeShellScriptBin "wslview" ''exec ${wsl-open}/bin/wsl-open "$@"'')
   ];
   # :: }
