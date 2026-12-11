@@ -14,10 +14,10 @@
     programs.neovim = {
       enable = true;
       defaultEditor = true;
+      # home-manager owns ~/.config/nvim/init.lua, so the config lives in ~/.config/neovim.
+      extraWrapperArgs = ["--set-default" "NVIM_APPNAME" "neovim"];
     };
 
-    # Config lives in ~/.config/neovim; make $EDITOR use it too.
-    home.sessionVariables.NVIM_APPNAME = "neovim";
     xdg.configFile."neovim".source = config.lib.file.mkOutOfStoreSymlink config.me.neovimConfigPath;
     home.activation.mePathCheckNeovim = import ../../../lib/mkPathCheck.nix {inherit lib config;} {
       option = "me.neovimConfigPath";
@@ -37,7 +37,6 @@
       autotools-language-server
       mbake
       taplo
-      hyprls
       yamlfix
       yaml-language-server
       powershell
