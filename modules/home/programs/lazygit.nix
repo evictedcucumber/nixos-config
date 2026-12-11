@@ -1,20 +1,22 @@
-_: {
+let
+  palette = import ../../../lib/palette.nix;
+in {
   programs.lazygit = {
     enable = true;
     enableFishIntegration = true;
     settings.gui.theme = {
-      activeBorderColor = ["#31748f" "bold"];
-      inactiveBorderColor = ["#6e6a86"];
-      searchingActiveBorderColor = ["#ebbcba" "bold"];
-      optionsTextColor = ["#9ccfd8"];
-      selectedLineBgColor = ["#31748f"];
-      inactiveViewSelectedLineBgColor = ["#26233a" "bold"];
-      cherryPickedCommitFgColor = ["#1f1d2e"];
-      cherryPickedCommitBgColor = ["#ebbcba"];
-      markedBaseCommitFgColor = ["#9ccfd8"];
-      markedBaseCommitBgColor = ["#f6c177"];
-      unstagedChangesColor = ["#eb6f92"];
-      defaultFgColor = ["#e0def4"];
+      activeBorderColor = [palette.pine "bold"];
+      inactiveBorderColor = [palette.muted];
+      searchingActiveBorderColor = [palette.rose "bold"];
+      optionsTextColor = [palette.foam];
+      selectedLineBgColor = [palette.pine];
+      inactiveViewSelectedLineBgColor = [palette.overlay "bold"];
+      cherryPickedCommitFgColor = [palette.surface];
+      cherryPickedCommitBgColor = [palette.rose];
+      markedBaseCommitFgColor = [palette.foam];
+      markedBaseCommitBgColor = [palette.gold];
+      unstagedChangesColor = [palette.love];
+      defaultFgColor = [palette.text];
     };
   };
 }
