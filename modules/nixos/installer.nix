@@ -23,10 +23,13 @@ in {
       [ "$answer" = yes ] || { echo "Aborted."; exit 1; }
       ${diskoScript}
       nixos-install --no-root-passwd --no-channel-copy --system ${toplevel}
+      recover() { echo "Password not set. Run: sudo nixos-enter --root /mnt -c \"passwd ${username}\"" >&2; }
+      trap recover EXIT
       echo "Set the password for ${username}:"
       until nixos-enter --root /mnt -c 'passwd ${username}'; do
         echo "Try again."
       done
+      trap - EXIT
     '')
   ];
 }
