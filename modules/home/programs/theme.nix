@@ -25,17 +25,7 @@ in {
   };
   # :: }
 
-  # :: DCONF {
-  dconf.settings = {
-    "org/gnome/desktop/interface" = {
-      color-scheme = "prefer-dark";
-      gtk-theme = "adw-gtk3-dark";
-      icon-theme = "rose-pine";
-      cursor-theme = cursor.name;
-      cursor-size = cursor.size;
-    };
-  };
-  # :: }
+  dconf.settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
 
   # :: QT {
   qt = {
@@ -50,9 +40,6 @@ in {
 
   # :: HOME {
   home = {
-    sessionVariables = {
-      GTK_THEME = "adw-gtk3-dark";
-    };
     pointerCursor =
       cursor
       // {

@@ -1,4 +1,4 @@
-{pkgs, ...}: {
+_: {
   services.flameshot = {
     enable = true;
     settings = {
@@ -9,6 +9,4 @@
       };
     };
   };
-
-  home.packages = [pkgs.grim];
 }

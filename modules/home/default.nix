@@ -3,7 +3,6 @@
   lib,
   config,
   osConfig,
-  username,
   ...
 }: {
   options.me.flakePath = lib.mkOption {
@@ -14,9 +13,7 @@
 
   config = {
     home = {
-      inherit username;
       inherit (osConfig.system) stateVersion;
-      homeDirectory = "/home/${username}";
 
       activation.mePathCheckFlake = import ../../lib/mkPathCheck.nix {inherit lib config;} {
         option = "me.flakePath";
@@ -24,11 +21,6 @@
       };
     };
 
-    xdg = {
-      enable = true;
-      configHome = "${config.home.homeDirectory}/.config";
-      dataHome = "${config.home.homeDirectory}/.local/share";
-      stateHome = "${config.home.homeDirectory}/.local/state";
-    };
+    xdg.enable = true;
   };
 }
