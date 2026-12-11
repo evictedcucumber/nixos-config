@@ -1,4 +1,5 @@
-# Strict DNS-over-TLS to Cloudflare; ~. sends every query there instead of to DHCP's servers.
+# Strict DNS-over-TLS to Cloudflare. Domains = ["~."] sends every lookup, VPN split DNS
+# included, through these servers instead of the DHCP ones.
 _: {
   # :: SERVICES {
   services.resolved = {

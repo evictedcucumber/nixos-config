@@ -15,7 +15,7 @@
       # systemd-resolved owns resolv.conf for DNS-over-TLS.
       network.generateResolvConf = false;
     };
-    defaultUser = "${username}";
+    defaultUser = username;
     interop.register = true;
   };
   # :: }
