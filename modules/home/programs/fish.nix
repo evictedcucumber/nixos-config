@@ -4,7 +4,7 @@ in {
   programs.fish = {
     enable = true;
     loginShellInit = ''
-      if test "$TERM" != "tmux-256color"
+      if status is-interactive; and test "$TERM" != "tmux-256color"
         fastfetch
       end
     '';
@@ -19,7 +19,7 @@ in {
       find = "fd";
       ls = "eza";
       la = "eza -l -h --no-time --group";
-      lt = "eza -T -I='.git'";
+      lt = "eza -T -I .git";
       "z-" = "z -";
       "z.." = "z ..";
     };
