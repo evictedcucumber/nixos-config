@@ -26,13 +26,17 @@
     # :: }
 
     # :: PROGRAMS {
-    ghostty-overlay = {
+    ghostty = {
       url = "github:ghostty-org/ghostty";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     noctalia = {
       url = "github:noctalia-dev/noctalia-shell";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+    neovim-config = {
+      url = "github:evictedcucumber/neovim-config";
+      flake = false;
     };
     # :: }
   };
@@ -49,11 +53,8 @@
       perSystem = {
         config,
         pkgs,
-        system,
         ...
       }: {
-        _module.args.pkgs = inputs.my-nixpkgs.legacyPackages.${system};
-
         treefmt = import ./treefmt.nix;
 
         devShells.default = pkgs.mkShell {
@@ -63,7 +64,7 @@
             config.treefmt.build.wrapper
           ];
           shellHook = ''
-            lefthook install >/dev/null
+            lefthook check-install || lefthook install >/dev/null
           '';
         };
       };

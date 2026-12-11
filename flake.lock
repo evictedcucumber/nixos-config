@@ -72,7 +72,7 @@
         "type": "github"
       }
     },
-    "ghostty-overlay": {
+    "ghostty": {
       "inputs": {
         "flake-compat": "flake-compat",
         "home-manager": "home-manager",
@@ -100,7 +100,7 @@
     "home-manager": {
       "inputs": {
         "nixpkgs": [
-          "ghostty-overlay",
+          "ghostty",
           "nixpkgs"
         ]
       },
@@ -156,6 +156,22 @@
       "original": {
         "owner": "evictedcucumber",
         "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "neovim-config": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796889632,
+        "narHash": "sha256-Ey88jaM3JOiUfXN7CcDYuxP2b8AAmtzHU+KBfpFTcWM=",
+        "owner": "evictedcucumber",
+        "repo": "neovim-config",
+        "rev": "7a474a85393e4048c86e48aa5f6252ecda63fe45",
+        "type": "github"
+      },
+      "original": {
+        "owner": "evictedcucumber",
+        "repo": "neovim-config",
         "type": "github"
       }
     },
@@ -236,12 +252,13 @@
       "inputs": {
         "disko": "disko",
         "flake-parts": "flake-parts",
-        "ghostty-overlay": "ghostty-overlay",
+        "ghostty": "ghostty",
         "home-manager": [
           "my-nixpkgs",
           "home-manager"
         ],
         "my-nixpkgs": "my-nixpkgs",
+        "neovim-config": "neovim-config",
         "nixos-wsl": "nixos-wsl",
         "nixpkgs": [
           "my-nixpkgs",
@@ -290,15 +307,15 @@
     "zig": {
       "inputs": {
         "flake-compat": [
-          "ghostty-overlay",
+          "ghostty",
           "flake-compat"
         ],
         "nixpkgs": [
-          "ghostty-overlay",
+          "ghostty",
           "nixpkgs"
         ],
         "systems": [
-          "ghostty-overlay",
+          "ghostty",
           "systems"
         ]
       },
@@ -319,7 +336,7 @@
     "zon2nix": {
       "inputs": {
         "nixpkgs": [
-          "ghostty-overlay",
+          "ghostty",
           "nixpkgs"
         ]
       },

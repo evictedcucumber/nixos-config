@@ -6,7 +6,7 @@
   programs.ghostty = {
     enable = true;
     enableFishIntegration = true;
-    package = inputs.ghostty-overlay.packages.${pkgs.stdenv.hostPlatform.system}.default;
+    package = inputs.ghostty.packages.${pkgs.stdenv.hostPlatform.system}.default;
     settings = {
       theme = "Rose Pine";
       font-family = "JetBrainsMono Nerd Font";
