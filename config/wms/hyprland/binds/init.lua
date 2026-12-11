@@ -16,12 +16,8 @@ local launcher_binds = {
 	{ "SUPER + comma", hl.dsp.exec_cmd(ipc .. " settings-toggle") },
 	{ "SUPER + L", hl.dsp.exec_cmd(ipc .. " session lock") },
 	{ "SUPER + X", hl.dsp.exec_cmd(ipc .. " panel-toggle session") },
+	{ "SUPER + SHIFT + E", hl.dsp.exec_cmd(ipc .. " panel-toggle session") },
 	{ "SUPER + SHIFT + S", hl.dsp.exec_cmd(app .. "flameshot gui") },
-}
-
-local session_binds = {
-	-- Fallback if noctalia's session menu is unavailable.
-	{ "SUPER + SHIFT + E", hl.dsp.exit() },
 }
 
 local window_binds = {
@@ -83,7 +79,7 @@ local function join(...)
 	return result
 end
 
-local binds = join(mouse_binds, launcher_binds, session_binds, window_binds, workspace_binds, special_binds)
+local binds = join(mouse_binds, launcher_binds, window_binds, workspace_binds, special_binds)
 
 for _, bind in ipairs(binds) do
 	local keys, dispatch, opts = bind[1], bind[2], bind[3] or {}
