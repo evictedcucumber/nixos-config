@@ -40,7 +40,8 @@ just generate seamoth   # writes seamoth.iso to the current directory
 ```
 
 Write the ISO to a USB stick, boot the laptop from it, run `sudo install-seamoth` and follow the
-prompts.
+prompts. After the first boot, clone both repos as in [Setup](#setup), then run `just switch`;
+the ISO doesn't contain them, so Home Manager activation fails until they exist.
 
 ### Installing a WSL host
 
@@ -55,14 +56,14 @@ wsl --unregister snowfox   # only when replacing an existing install; this delet
 wsl --install --from-file snowfox.wsl --name snowfox
 ```
 
-The image holds HTTPS clones of this repo and the Neovim config, so switch their `origin` to SSH if
-you push from there.
+The image holds HTTPS clones of this repo and the Neovim config at the built commits (commit and push first), so
+switch their `origin` to SSH if you push from there.
 
 ### Checks
 
 ```bash
 just fmt     # format the repo
-just check   # format check, lint, and evaluate every host
+just check   # check formatting and evaluate every host
 ```
 
 Git hooks use [lefthook](https://lefthook.dev). Entering the dev shell installs them; outside it,
