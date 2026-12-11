@@ -1,4 +1,8 @@
 _: {
+  # :: SECURITY {
+  security.rtkit.enable = true;
+  # :: }
+
   # :: SERVICES {
   services.pipewire = {
     enable = true;

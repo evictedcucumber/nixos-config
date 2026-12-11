@@ -7,13 +7,12 @@
 }: {
   # :: SECURITY {
   security = {
-    sudo.enable = true;
-    rtkit.enable = true;
     polkit = {
       enable = true;
       extraConfig = ''
         polkit.addRule(function(action, subject) {
-          if (action.id == "org.debian.pcsc-lite.access_pcsc" &&
+          if ((action.id == "org.debian.pcsc-lite.access_pcsc" ||
+               action.id == "org.debian.pcsc-lite.access_card") &&
               subject.isInGroup("plugdev")) {
             return polkit.Result.YES;
           }
@@ -34,8 +33,7 @@
     };
     pcscd.enable = true;
     udev = {
-      enable = true;
-      packages = with pkgs; [yubikey-personalization libu2f-host];
+      packages = with pkgs; [yubikey-personalization];
       # uaccess only grants ACLs to a seat session; WSL logins have no seat,
       # so also grant the plugdev group directly or FIDO2 ssh can't open hidraw.
       extraRules = ''
