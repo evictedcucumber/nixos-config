@@ -1,10 +1,15 @@
-{pkgs, ...}: {
+{
+  config,
+  pkgs,
+  ...
+}: {
   home = {
     packages = with pkgs; [nodejs_latest];
 
     file.".npmrc".text = ''
-      prefix = ''${XDG_DATA_HOME}/npm
-      cache = ''${XDG_CACHE_HOME}/npm
+      prefix = ${config.xdg.dataHome}/npm
+      cache = ${config.xdg.cacheHome}/npm
+      ignore-scripts=true
     '';
 
     sessionPath = [
