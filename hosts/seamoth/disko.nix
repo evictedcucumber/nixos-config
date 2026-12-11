@@ -1,4 +1,6 @@
-{
+let
+  mountOptions = ["compress=zstd" "noatime"];
+in {
   disko.devices = {
     disk.main = {
       type = "disk";
@@ -44,9 +46,18 @@
           content = {
             type = "btrfs";
             subvolumes = {
-              "@".mountpoint = "/";
-              "@home".mountpoint = "/home";
-              "@nix".mountpoint = "/nix";
+              "@" = {
+                mountpoint = "/";
+                inherit mountOptions;
+              };
+              "@home" = {
+                mountpoint = "/home";
+                inherit mountOptions;
+              };
+              "@nix" = {
+                mountpoint = "/nix";
+                inherit mountOptions;
+              };
             };
           };
         };

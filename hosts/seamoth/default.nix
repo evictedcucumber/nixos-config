@@ -15,8 +15,12 @@
   # :: BOOT {
   boot = {
     kernelPackages = pkgs.linuxPackages_latest;
+    kernelParams = ["intel_iommu=on"];
     loader = {
-      systemd-boot.enable = true;
+      systemd-boot = {
+        enable = true;
+        configurationLimit = 10;
+      };
       efi = {
         efiSysMountPoint = "/boot/efi";
         canTouchEfiVariables = true;
@@ -29,7 +33,6 @@
   hardware = {
     graphics = {
       enable = true;
-      enable32Bit = true;
     };
     bluetooth.enable = true;
   };
