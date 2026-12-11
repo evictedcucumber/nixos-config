@@ -8,7 +8,6 @@
     ../programs/fzf.nix
     ../programs/git.nix
     ../programs/lazygit.nix
-    ../programs/nh.nix
     ../programs/ssh.nix
     ../programs/starship.nix
     ../programs/tealdeer.nix
@@ -22,7 +21,6 @@
     sqlite
     unzip
     wget
-    wget2
     zip
   ];
 

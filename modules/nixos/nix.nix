@@ -1,4 +1,9 @@
-{pkgs, ...}: {
+{
+  config,
+  pkgs,
+  username,
+  ...
+}: {
   # :: NIX {
   nix = {
     package = pkgs.nixVersions.latest;
@@ -16,6 +21,7 @@
   programs.nix-ld.enable = true;
   programs.nh = {
     enable = true;
+    flake = config.home-manager.users.${username}.me.flakePath;
     clean = {
       enable = true;
       dates = "Tue 10:30";
