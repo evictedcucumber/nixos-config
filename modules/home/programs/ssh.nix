@@ -15,11 +15,11 @@
       enable = true;
       package = pkgs.openssh;
       enableDefaultConfig = false;
+      includes = ["config.d/*"];
       settings =
         lib.recursiveUpdate {
           "github.com" = {
             identityFile = "~/.ssh/github_primary_sk.key";
-            hostName = "github.com";
             user = "git";
             identitiesOnly = "yes";
             controlMaster = "auto";
@@ -29,9 +29,9 @@
             forwardAgent = false;
             addKeysToAgent = "no";
             compression = false;
-            serverAliveInterval = 0;
+            serverAliveInterval = 30;
             serverAliveCountMax = 3;
-            hashKnownHosts = false;
+            hashKnownHosts = true;
             userKnownHostsFile = "~/.ssh/known_hosts";
             controlMaster = "no";
             controlPath = "~/.ssh/master-%r@%n:%p";
