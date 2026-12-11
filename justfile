@@ -10,15 +10,15 @@ switch host=`hostname`:
 build host=`hostname`:
     nh os build . -H {{ host }}
 
-# Remove generations and gcroots, direnv ones included, older than a day; then garbage-collect
+# Remove generations and gcroots, direnv ones included, older than 7 days (keeping the last 3); then garbage-collect
 clean:
-    nh clean all --keep-since 1d
+    nh clean all --keep-since 7d --keep 3
 
 # Format the repo
 fmt:
     nix fmt
 
-# Format check, lint, and evaluate every host
+# Check formatting and evaluate every host
 check:
     nix flake check
 
@@ -33,10 +33,12 @@ generate host:
     out="{{ invocation_directory() }}/{{ host }}"
     if [ -f hosts/{{ host }}/disko.nix ]; then
         install -m 644 "$(nix build .#{{ host }}-iso --no-link --print-out-paths)"/iso/*.iso "$out.iso"
-    elif nix eval .#{{ host }}-wsl.name >/dev/null 2>&1; then
+    elif [ "$(nix eval --json .#nixosConfigurations.{{ host }}.config.wsl.enable)" = true ]; then
         builder="$(nix build .#{{ host }}-wsl --no-link --print-out-paths)"
-        sudo "$builder/bin/build-{{ host }}-wsl" "$out.wsl"
-        sudo chown "$(id -u):$(id -g)" "$out.wsl"
+        tmp="$(mktemp -d)"
+        sudo "$builder/bin/build-{{ host }}-wsl" "$tmp/image.wsl"
+        install -m 644 "$tmp/image.wsl" "$out.wsl"
+        sudo rm -rf -- "$tmp"
     else
         echo "{{ host }} is neither a disko nor a WSL host, so there is nothing to generate" >&2
         exit 1
