@@ -21,9 +21,14 @@
   # :: }
 
   # :: SERVICES {
-  services.fstrim = {
-    enable = true;
-    interval = "hourly";
+  services = {
+    fstrim = {
+      enable = true;
+      interval = "hourly";
+    };
+    # nixos-wsl turns udev off; without its rules a usbipd-attached YubiKey's
+    # hidraw stays root-only and FIDO2 ssh fails with "device not found".
+    udev.enable = true;
   };
   # :: }
 
