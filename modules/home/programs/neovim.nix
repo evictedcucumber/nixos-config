@@ -24,33 +24,6 @@
       path = config.me.neovimConfigPath;
     };
 
-    # The config also needs rg and fd (cli profile) and tree-sitter, a C
-    # compiler and rustfmt/rust-analyzer (dev profile).
-    home.packages = with pkgs; [
-      lua-language-server
-      stylua
-      nixd
-      alejandra
-      marksman
-      prettierd
-      vscode-extensions.vadimcn.vscode-lldb
-      autotools-language-server
-      mbake
-      taplo
-      yamlfix
-      yaml-language-server
-      powershell
-      powershell-editor-services
-      pyright
-      ruff
-      python3Packages.pylatexenc # latex2text, for render-markdown.nvim's LaTeX rendering
-      trash-cli # system trash for snacks.nvim explorer deletes
-      ansible-lint
-      ansible-language-server
-      bash-language-server
-      texlab
-    ];
-
     home.sessionPath = [
       "${pkgs.vscode-extensions.vadimcn.vscode-lldb}/share/vscode/extensions/vadimcn.vscode-lldb/adapter"
     ];
